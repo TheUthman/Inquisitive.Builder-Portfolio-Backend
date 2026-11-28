@@ -1,3 +1,5 @@
 package com.inquisitivebuilder.Portfolio.project;
-import java.time.Instant; import java.util.UUID;
-record ProjectResponse(UUID id,String title,String slug,String summary,String description,String challenge,String solution,String outcome,String imageUrl,String repositoryUrl,String liveUrl,ProjectStatus status,boolean featured,Instant publishedAt) { static ProjectResponse from(Project p) { return new ProjectResponse(p.id,p.title,p.slug,p.summary,p.description,p.challenge,p.solution,p.outcome,p.imageUrl,p.repositoryUrl,p.liveUrl,p.status,p.featured,p.publishedAt); } }
+import java.time.Instant; import java.util.List; import java.util.UUID;
+import com.inquisitivebuilder.Portfolio.technology.Technology;
+record ProjectResponse(UUID id,String title,String slug,String category,String summary,String description,String challenge,String solution,String outcome,String imageUrl,String repositoryUrl,String liveUrl,List<ProjectTechnologyResponse> technologies,ProjectStatus status,boolean featured,Instant publishedAt) { static ProjectResponse from(Project p) { return new ProjectResponse(p.id,p.title,p.slug,p.category,p.summary,p.description,p.challenge,p.solution,p.outcome,p.imageUrl,p.repositoryUrl,p.liveUrl,p.technologies.stream().map(ProjectTechnologyResponse::from).toList(),p.status,p.featured,p.publishedAt); } }
+record ProjectTechnologyResponse(UUID id, String name) { static ProjectTechnologyResponse from(Technology technology) { return new ProjectTechnologyResponse(technology.getId(), technology.getName()); } }
